@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared on Tin's Chat | BULLET X TECHNOLOGIES</title>
+  <meta property="og:title" content="Shared on Tin's Chat" />
+  <meta property="og:description" content="Open this shared post, V&I clip, profile, or room invite directly in Tin's Chat." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0a0c18;
+      --surface: #12172b;
+      --border: rgba(0, 229, 255, 0.28);
+      --text: #f3f6ff;
+      --muted: #a7b3d1;
+      --cyan: #00e5ff;
+      --violet: #7c4dff;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(124,77,255,0.24), transparent 48%),
+        radial-gradient(circle at bottom left, rgba(0,229,255,0.18), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .brand {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #07101d;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.14);
+      border: 1px solid rgba(16,185,129,0.45);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .footer-links {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-links a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">Tin's Chat &bull; BULLET X TECHNOLOGIES</div>
+    <h1 id="shareTitle">Shared on Tin's Chat</h1>
+    <p id="shareSubtitle">Tap below to open this directly in the Tin's Chat app, or install Tin's Chat from Google Play.</p>
+    <div class="actions">
+      <a class="btn-primary" id="openAppBtn" href="teenschat://">Open in Tin's Chat App</a>
+      <a class="btn-secondary" id="playStoreBtn" href="https://play.google.com/store/apps/details?id=com.bulletxtechnologies.teenschat.kx7m">Get Tin's Chat on Google Play</a>
+    </div>
+    <div class="footer-links">
+      <a href="./index.html">Help, Privacy &amp; Safety</a> &bull; <a href="mailto:tinschatsupport@gmail.com">Support</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var PACKAGE_ID = "com.bulletxtechnologies.teenschat.kx7m";
+      var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=" + PACKAGE_ID;
+      var params = new URLSearchParams(window.location.search);
+      var appPath = "";
+      var titleText = "Shared on Tin's Chat";
+      var subText = "Open directly in Tin's Chat to view, reply, and connect.";
+
+      if (params.get("content")) {
+        appPath = "content/" + encodeURIComponent(params.get("content"));
+        titleText = "Shared Post or V&I Clip";
+      } else if (params.get("update")) {
+        appPath = "update/" + encodeURIComponent(params.get("update"));
+        titleText = "Shared Status Update";
+      } else if (params.get("user")) {
+        var handle = params.get("handle");
+        appPath = "user/" + encodeURIComponent(params.get("user")) + (handle ? "?handle=" + encodeURIComponent(handle) : "");
+        titleText = handle ? ("@" + handle.replace(/^@/, "") + " on Tin's Chat") : "Tin's Chat Profile";
+      } else if (params.get("join")) {
+        appPath = "join/" + encodeURIComponent(params.get("join"));
+        titleText = "Room Invite: " + params.get("join");
+      } else if (params.get("room")) {
+        appPath = "room/" + encodeURIComponent(params.get("room"));
+        titleText = "Join Chat Room on Tin's Chat";
+      } else if (params.get("invite")) {
+        appPath = "discover";
+        titleText = "Join me on Tin's Chat";
+        subText = "Chat, share V&I clips, and make HD voice & video calls on Tin's Chat.";
+      }
+
+      document.getElementById("shareTitle").textContent = titleText;
+      document.getElementById("shareSubtitle").textContent = subText;
+
+      var openBtn = document.getElementById("openAppBtn");
+      var playBtn = document.getElementById("playStoreBtn");
+      playBtn.href = PLAY_STORE_URL;
+
+      var isAndroid = /Android/i.test(navigator.userAgent || "");
+      var intentUrl =
+        "intent://" + appPath +
+        "#Intent;scheme=teenschat;package=" + PACKAGE_ID +
+        ";S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE_URL) + ";end";
+      var directSchemeUrl = "teenschat://" + appPath;
+
+      openBtn.href = isAndroid ? intentUrl : directSchemeUrl;
+
+      // Attempt automatic launch into installed Android app once on navigation
+      if (isAndroid && appPath) {
+        setTimeout(function () {
+          try {
+            window.location.href = directSchemeUrl;
+          } catch (e) {}
+        }, 120);
+      }
+    })();
+  </script>
+</body>
+</html>
